@@ -1,6 +1,8 @@
 import { useId, useState } from 'react';
-import { CalendarClock, Sparkles, CheckCircle2 } from 'lucide-react';
+import { CalendarClock, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import IntroAnimation from '../components/ui/scroll-morph-hero';
+import { DotMap } from '../components/ui/travel-connect-signin-1';
 import type {
   DailyPlanResponse,
   HouseholdPreferences,
@@ -35,6 +37,7 @@ export function DailyPlanPage({
     considerations: { ...preferences.considerations },
   });
   const [savedNotice, setSavedNotice] = useState(false);
+  const [isBtnHovered, setIsBtnHovered] = useState(false);
 
   const idPrefix = useId();
 
@@ -59,18 +62,38 @@ export function DailyPlanPage({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Household Onboarding / Routine Form */}
-        <form
+        {/* Household Onboarding / Routine Split Card (DotMap + Form) */}
+        <motion.div
           data-animate="card"
-          onSubmit={handleSubmit}
-          className="air-card space-y-4 rounded-2xl p-6 lg:col-span-5"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.45 }}
+          className="flex overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg lg:col-span-6"
         >
-          <div className="flex items-center gap-2">
-            <CalendarClock className="h-5 w-5 text-[#0F6B73]" aria-hidden="true" />
-            <h3 className="text-base font-semibold text-[#0F292E]">
-              Household Routine ({location.name})
-            </h3>
+          {/* Left Animated DotMap Panel */}
+          <div className="relative hidden w-2/5 overflow-hidden border-r border-slate-100 bg-gradient-to-br from-[#E6F4F4] to-[#DDF3EB] sm:block">
+            <DotMap />
+            <div className="relative z-10 flex h-full flex-col items-center justify-center p-5 text-center">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#0D4F56] to-[#1E8E6E] shadow-lg shadow-teal-900/15">
+                <CalendarClock className="h-6 w-6 text-white" aria-hidden="true" />
+              </div>
+              <h3 className="bg-gradient-to-r from-[#0D4F56] to-[#1E8E6E] bg-clip-text text-xl font-bold text-transparent">
+                Household Routine
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#526D73]">
+                Tailor daily clean-air recommendations for {location.name} without collecting medical records.
+              </p>
+            </div>
           </div>
+
+          {/* Right Form Panel */}
+          <form onSubmit={handleSubmit} className="w-full space-y-4 p-6 sm:w-3/5">
+            <div className="flex items-center gap-2 sm:hidden">
+              <CalendarClock className="h-5 w-5 text-[#0F6B73]" aria-hidden="true" />
+              <h3 className="text-base font-semibold text-[#0F292E]">
+                Household Routine ({location.name})
+              </h3>
+            </div>
 
           <div>
             <label htmlFor={`${idPrefix}-type`} className="block text-xs font-semibold text-[#526D73]">
@@ -235,14 +258,33 @@ export function DailyPlanPage({
             </label>
           </fieldset>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0D4F56] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F6B73] disabled:opacity-60"
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+            onHoverStart={() => setIsBtnHovered(true)}
+            onHoverEnd={() => setIsBtnHovered(false)}
           >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            {saving ? 'Generating Plan...' : 'Save Routine & Generate Plan'}
-          </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className={`relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#0D4F56] via-[#0F6B73] to-[#1E8E6E] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 disabled:opacity-60 ${
+                isBtnHovered ? 'shadow-lg shadow-teal-900/20' : ''
+              }`}
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <span>{saving ? 'Generating Plan...' : 'Save Routine & Generate Plan'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {isBtnHovered && (
+                <motion.span
+                  initial={{ left: '-100%' }}
+                  animate={{ left: '100%' }}
+                  transition={{ duration: 0.9, ease: 'easeInOut' }}
+                  className="pointer-events-none absolute bottom-0 top-0 w-20 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                  style={{ filter: 'blur(6px)' }}
+                />
+              )}
+            </button>
+          </motion.div>
 
           {savedNotice && (
             <p role="status" className="flex items-center gap-1.5 text-xs font-medium text-[#1E8E6E]">
@@ -250,10 +292,11 @@ export function DailyPlanPage({
               Preferences saved and daily plan updated.
             </p>
           )}
-        </form>
+          </form>
+        </motion.div>
 
         {/* Generated Plan */}
-        <div className="space-y-4 lg:col-span-7">
+        <div className="space-y-4 lg:col-span-6">
           {plan ? (
             <>
               <div className="rounded-2xl border border-teal-900/10 bg-[#E6F4F4]/60 p-5">

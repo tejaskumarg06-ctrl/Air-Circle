@@ -155,10 +155,13 @@ export function OverviewPage({
       {/* Split Environmental Cards: Official Station vs Model Forecast */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Official CPCB Station Observations */}
-        <section
+        <motion.section
           data-animate="card"
           aria-labelledby="obs-heading"
-          className="air-card flex flex-col justify-between rounded-2xl p-6"
+          whileHover={{ y: -6, scale: 1.015 }}
+          whileTap={{ scale: 0.99 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+          className="air-card flex flex-col justify-between rounded-2xl p-6 hover:border-[#0F6B73]/40 hover:shadow-lg"
         >
           <div>
             <div className="flex items-center justify-between">
@@ -210,13 +213,16 @@ export function OverviewPage({
               ? `Observed: ${formatLocalTime(observations.observedAt, observations.timezone)}`
               : 'Source: CPCB Official Station Adapter'}
           </p>
-        </section>
+        </motion.section>
 
         {/* Open-Meteo Model Forecast */}
-        <section
+        <motion.section
           data-animate="card"
           aria-labelledby="forecast-heading"
-          className="air-card flex flex-col justify-between rounded-2xl p-6"
+          whileHover={{ y: -6, scale: 1.015 }}
+          whileTap={{ scale: 0.99 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+          className="air-card flex flex-col justify-between rounded-2xl p-6 hover:border-[#0F6B73]/40 hover:shadow-lg"
         >
           <div>
             <div className="flex items-center justify-between">
@@ -281,7 +287,7 @@ export function OverviewPage({
               Full Air Intelligence →
             </button>
           </div>
-        </section>
+        </motion.section>
       </div>
 
       {/* Trend Chart + Top Daily Recommendations */}
