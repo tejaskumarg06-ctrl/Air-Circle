@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BookOpen, Calculator, CheckCircle2, AlertTriangle } from 'lucide-react';
 import type { CpcbAqiResult, ModelForecastData, StationObservationData } from '../../shared/types';
+import { DisappearingFeatures } from '../components/ui/disappearing-features';
 import { calculateCpcbAqiApi } from '../services/api';
 import { formatLocalTime } from '../utils/formatters';
 
@@ -35,6 +36,8 @@ export function SourcesPage({ forecast, observations }: SourcesPageProps) {
 
   return (
     <div className="space-y-6">
+      <DisappearingFeatures forecast={forecast} observations={observations} />
+
       <div>
         <h2 className="text-xl font-bold text-[#0F292E]">Sources & Transparency Centre</h2>
         <p className="text-sm text-[#526D73]">

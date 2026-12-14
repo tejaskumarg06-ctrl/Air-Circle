@@ -38,7 +38,7 @@ export function CommunityTextParallax({
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <TextParallaxContent
-        imgUrl="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80"
+        imgUrl="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80"
         subheading={`Schools in ${locationName}`}
         heading="Protect Every Campus Breath."
       >
@@ -121,12 +121,13 @@ function StickyImage({ imgUrl }: { imgUrl: string }) {
         top: IMG_PADDING + 56,
         scale,
         opacity,
+        filter: 'brightness(1.18) saturate(1.12)',
       }}
       ref={targetRef}
       className="sticky z-0 overflow-hidden rounded-3xl"
     >
       <motion.div
-        className="absolute inset-0 bg-neutral-950/60"
+        className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/15 to-black/10"
         style={{ opacity }}
       />
     </motion.div>
@@ -155,10 +156,15 @@ function OverlayCopy({
       ref={targetRef}
       className="pointer-events-none absolute left-0 top-0 z-10 flex h-[72vh] w-full flex-col items-center justify-center px-6 text-white"
     >
-      <p className="mb-2 text-center text-base font-medium text-teal-200 md:mb-3 md:text-2xl">
+      <p className="mb-2 rounded-full bg-black/35 px-4 py-1 text-center text-base font-medium text-white backdrop-blur-sm md:mb-3 md:text-xl">
         {subheading}
       </p>
-      <p className="text-center text-3xl font-bold tracking-tight md:text-6xl">{heading}</p>
+      <p
+        className="text-center text-3xl font-bold tracking-tight text-white md:text-6xl"
+        style={{ textShadow: '0 4px 24px rgba(0,0,0,0.55)' }}
+      >
+        {heading}
+      </p>
     </motion.div>
   );
 }
