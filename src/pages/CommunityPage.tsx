@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Building2,
   Check,
@@ -8,6 +9,7 @@ import {
   Plus,
   Users,
 } from 'lucide-react';
+import { CommunityTextParallax } from '../components/ui/text-parallax-content';
 import {
   Bar,
   BarChart,
@@ -96,6 +98,7 @@ export function CommunityPage({
   }`;
 
   const canAdmin = role === 'admin' || role === 'school_coordinator';
+  const appleSpring = { type: 'spring' as const, stiffness: 520, damping: 28, mass: 0.75 };
 
   async function handleCopySchoolMessage() {
     try {
@@ -132,6 +135,12 @@ export function CommunityPage({
 
   return (
     <div className="space-y-6">
+      <CommunityTextParallax
+        locationName={location.name}
+        dashboard={dashboard}
+        onSelectType={(type) => setSelectedType(type)}
+      />
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -197,30 +206,36 @@ export function CommunityPage({
               { id: 'family', label: 'Families', icon: Home },
             ] as const
           ).map(({ id, label, icon: Icon }) => (
-            <button
+            <motion.button
               key={id}
               type="button"
+              whileHover={{ scale: 1.04, y: -1 }}
+              whileTap={{ scale: 0.93 }}
+              transition={appleSpring}
               onClick={() => setSelectedType(id)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors ${
                 selectedType === id
-                  ? 'bg-[#0D4F56] text-white'
-                  : 'border border-slate-200 bg-white text-[#0F292E] hover:bg-slate-50'
+                  ? 'bg-[#0D4F56] text-white shadow-sm'
+                  : 'border border-slate-200/80 bg-white/90 text-[#0F292E] shadow-xs hover:bg-slate-50'
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               {label}
-            </button>
+            </motion.button>
           ))}
         </div>
 
-        <button
+        <motion.button
           type="button"
+          whileHover={{ scale: 1.03, y: -1 }}
+          whileTap={{ scale: 0.94 }}
+          transition={appleSpring}
           onClick={() => setShowNewForm((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0D4F56] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0F6B73]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#0D4F56] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0F6B73]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Launch Community Action
-        </button>
+        </motion.button>
       </div>
 
       {showNewForm && (
@@ -306,19 +321,25 @@ export function CommunityPage({
             </p>
           )}
           <div className="flex justify-end gap-2">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.94 }}
+              transition={appleSpring}
               onClick={() => setShowNewForm(false)}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700"
+              className="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700"
             >
               Cancel
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="submit"
-              className="rounded-xl bg-[#0D4F56] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F6B73]"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.94 }}
+              transition={appleSpring}
+              className="rounded-full bg-[#0D4F56] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0F6B73]"
             >
               Publish Action
-            </button>
+            </motion.button>
           </div>
         </form>
       )}
@@ -352,35 +373,41 @@ export function CommunityPage({
                   <span>{action.completedCount} completed</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.04, y: -1 }}
+                    whileTap={{ scale: 0.93 }}
+                    transition={appleSpring}
                     onClick={() =>
                       onActionOperate(action.id, action.joinedByUser ? 'leave' : 'join')
                     }
-                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                       action.joinedByUser
                         ? 'border border-[#0F6B73] bg-[#E6F4F4] text-[#0D4F56]'
-                        : 'bg-[#0D4F56] text-white hover:bg-[#0F6B73]'
+                        : 'bg-[#0D4F56] text-white shadow-sm hover:bg-[#0F6B73]'
                     }`}
                   >
                     {action.joinedByUser ? 'Joined ✓' : 'Join Action'}
-                  </button>
-                  <button
+                  </motion.button>
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.04, y: -1 }}
+                    whileTap={{ scale: 0.93 }}
+                    transition={appleSpring}
                     onClick={() =>
                       onActionOperate(
                         action.id,
                         action.completedByUser ? 'uncomplete' : 'complete'
                       )
                     }
-                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                       action.completedByUser
-                        ? 'bg-[#1E8E6E] text-white'
+                        ? 'bg-[#1E8E6E] text-white shadow-sm'
                         : 'border border-slate-200 bg-white text-[#0F292E] hover:bg-slate-50'
                     }`}
                   >
                     {action.completedByUser ? 'Completed ✓' : 'Mark Completed'}
-                  </button>
+                  </motion.button>
                 </div>
               </div>
             </article>
@@ -403,10 +430,13 @@ export function CommunityPage({
           <blockquote className="mt-3 rounded-xl border border-slate-200 bg-[#F6F9F9] p-4 text-sm text-[#0F292E]">
             {schoolMessage}
           </blockquote>
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.94 }}
+            transition={appleSpring}
             onClick={handleCopySchoolMessage}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[#0F292E] hover:bg-slate-50"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-[#0F292E] shadow-xs hover:bg-slate-50"
           >
             {copiedNotice ? (
               <>
@@ -419,7 +449,7 @@ export function CommunityPage({
                 Copy Parent Notice
               </>
             )}
-          </button>
+          </motion.button>
         </section>
 
         <figure className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
