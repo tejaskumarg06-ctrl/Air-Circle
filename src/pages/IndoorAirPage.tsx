@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bell, CheckCircle2, Circle, Home, Info } from 'lucide-react';
 import type { IndoorChecklistItem, ModelForecastData, StationObservationData } from '../../shared/types';
+import { SmoothScrollHero } from '../components/ui/smooth-scroll-hero';
 import { assessAirState } from '../utils/airState';
 
 interface IndoorAirPageProps {
@@ -25,6 +26,13 @@ export function IndoorAirPage({
 
   return (
     <div className="space-y-6">
+      <SmoothScrollHero
+        isElevated={airState.isElevated}
+        airBasis={airState.basis}
+        items={items}
+        completedCount={completedCount}
+      />
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold text-[#0F292E]">Indoor Air Assistant</h2>
